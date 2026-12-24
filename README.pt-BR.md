@@ -4,20 +4,20 @@ Pacotes nativos do [Vault Memory](https://vaultmemoryai.com) para agentes de có
 
 [English](README.md)
 
-Este repositório tem só manifestos, hooks e skills gerados. O programa é o pacote npm [`vault-go`](https://www.npmjs.com/package/vault-go), fixado aqui em `0.49.0`. Um workflow agendado copia cada versão nova do npm; por isso, não edite os arquivos à mão.
+Este repositório tem só manifestos, hooks e skills gerados. O programa é o pacote npm [`vault-go`](https://www.npmjs.com/package/vault-go), fixado aqui em `0.50.0`. Um workflow agendado copia cada versão nova do npm; por isso, não edite os arquivos à mão.
 
 ## Use o plugin ou o instalador, não os dois
 
 `bunx --bun vault-go@latest` (o assistente de instalação) grava o mesmo servidor e os mesmos hooks na configuração de cada cliente. Com os dois, um cliente pode listar as ferramentas em dobro. Por isso, escolha um por cliente. A partir da 0.50.0, `vault-go mcp status` avisa quando um cliente tem os dois, menos no Cursor: ele não registra os plugins instalados em arquivo documentado, e nada consegue verificar o plugin dele. No Cursor, recomendamos o assistente de instalação. Para trocar o instalador pelo plugin, rode antes:
 
 ```sh
-bunx --bun vault-go@0.49.0 mcp uninstall <cliente>
+bunx --bun vault-go@0.50.0 mcp uninstall <cliente>
 ```
 
 ## Antes de começar
 
 1. Instale o [Bun](https://bun.com) 1.3.3 ou mais novo: `curl -fsSL https://bun.com/install | bash`
-2. Entre na conta uma vez: `bunx --bun vault-go@0.49.0 login`
+2. Entre na conta uma vez: `bunx --bun vault-go@0.50.0 login`
 
 Sem o Bun, os hooks não fazem nada e avisam no início da sessão. No primeiro uso, eles preparam o runtime em segundo plano: a captura começa em instantes, e o contexto, na sessão seguinte.
 
@@ -114,7 +114,7 @@ gemini extensions uninstall vault-go
 Atualize o plugin com o comando do seu cliente e depois renove o runtime local que os hooks usam:
 
 ```sh
-bunx --bun vault-go@0.49.0 local install
+bunx --bun vault-go@0.50.0 local install
 ```
 
 No macOS isso também abre o painel local no login.
@@ -124,8 +124,8 @@ No macOS isso também abre o painel local no login.
 Remover um plugin não encerra a sessão nem apaga nada da sua conta. O runtime local continua em `~/.memvault`. Para tirá-lo também:
 
 ```sh
-bunx --bun vault-go@0.49.0 local uninstall --purge
-bunx --bun vault-go@0.49.0 logout
+bunx --bun vault-go@0.50.0 local uninstall --purge
+bunx --bun vault-go@0.50.0 logout
 ```
 
 ## Licença
