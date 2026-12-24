@@ -1,7 +1,8 @@
 name: Verify
 
 # Every file here is generated from the vault-go release it pins. This checks that nothing was edited,
-# added or removed by hand, and that every package pins the same published release.
+# added or removed by hand, and that every package pins the same published release. The workflows are not
+# in SHA256SUMS: the sync cannot change them.
 'on':
   push:
   pull_request:
@@ -20,7 +21,7 @@ jobs:
       - name: Files match SHA256SUMS
         run: |
           sha256sum --check --strict --quiet SHA256SUMS
-          diff <(git ls-files | grep -vx SHA256SUMS | LC_ALL=C sort) <(cut -c67- SHA256SUMS | LC_ALL=C sort)
+          diff <(git ls-files | grep -vx SHA256SUMS | grep -v '^\.github/workflows/' | LC_ALL=C sort) <(cut -c67- SHA256SUMS | LC_ALL=C sort)
       - name: One pinned release, published on npm
         run: |
           version=$(jq -er .version gemini-extension.json)

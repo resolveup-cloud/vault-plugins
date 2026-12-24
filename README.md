@@ -4,7 +4,7 @@ Native [Vault Memory](https://vaultmemoryai.com) packages for coding agents. Eac
 
 [Português](README.pt-BR.md)
 
-This repository holds only generated manifests, hooks and skills. The program is the npm package [`vault-go`](https://www.npmjs.com/package/vault-go), pinned here to `0.49.0`. Do not edit the files by hand: `SHA256SUMS` is checked on every push.
+This repository holds only generated manifests, hooks and skills. The program is the npm package [`vault-go`](https://www.npmjs.com/package/vault-go), pinned here to `0.49.0`. A scheduled workflow copies each new release from npm, so do not edit the files by hand.
 
 ## Use either the plugin or the installer, not both
 

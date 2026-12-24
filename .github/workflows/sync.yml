@@ -1,0 +1,81 @@
+name: Sync
+
+# Copies the plugin catalog that ships inside the public vault-go npm package. The files are data here:
+# nothing from the package is installed or run, and .github/workflows is never copied from it.
+'on':
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    # A fork would only repeat the work.
+    if: github.repository == 'resolveup-cloud/vault-plugins'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+      - name: Download the npm release and check its integrity
+        id: download
+        env:
+          WORK: ${{ runner.temp }}/vault-go
+        run: |
+          set -euo pipefail
+          rm -rf "$WORK"
+          mkdir -p "$WORK/catalog"
+          fetch() { curl --fail --silent --show-error --proto '=https' --retry 3 --max-time 120 --max-filesize 52428800 --output "$1" "$2"; }
+          fetch "$WORK/release.json" https://registry.npmjs.org/vault-go/latest
+          version=$(jq -er .version "$WORK/release.json")
+          integrity=$(jq -er .dist.integrity "$WORK/release.json")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$integrity" == sha512-* ]]
+          fetch "$WORK/release.tgz" "https://registry.npmjs.org/vault-go/-/vault-go-$version.tgz"
+          test "sha512-$(openssl dgst -sha512 -binary "$WORK/release.tgz" | base64 -w0)" = "$integrity"
+          tar -tzf "$WORK/release.tgz" > "$WORK/list"
+          if ! grep -q '^package/plugin-catalog/' "$WORK/list"; then
+            echo "::notice::vault-go $version has no plugin catalog; nothing to copy."
+            exit 0
+          fi
+          tar -xzf "$WORK/release.tgz" -C "$WORK/catalog" --strip-components=2 --no-same-owner package/plugin-catalog
+          cd "$WORK/catalog"
+          # Plain files only, all of them listed in SHA256SUMS, and one pinned release: the one downloaded.
+          test -z "$(find . ! -type f ! -type d)"
+          test -z "$(find . -iname '.git')"
+          sha256sum --check --strict --quiet SHA256SUMS
+          diff <(find . -type f ! -path './.github/workflows/*' ! -path ./SHA256SUMS | cut -c3- | LC_ALL=C sort) <(cut -c67- SHA256SUMS | LC_ALL=C sort)
+          test "$(grep -rhoE --exclude-dir=.github 'vault-go@[0-9]+\.[0-9]+\.[0-9]+' . | sort -u)" = "vault-go@$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Commit when something changed
+        if: steps.download.outputs.version != ''
+        env:
+          CATALOG: ${{ runner.temp }}/vault-go/catalog
+          VERSION: ${{ steps.download.outputs.version }}
+        run: |
+          set -euo pipefail
+          # The workflow token cannot change workflows, so a person applies those.
+          if ! diff -r .github/workflows "$CATALOG/.github/workflows"; then
+            echo "::warning::The workflows of vault-go $VERSION differ from the ones here. Update .github/workflows by hand."
+          fi
+          rm -rf "$CATALOG/.github/workflows"
+          git ls-files -z -- ':(exclude).github/workflows' | xargs -0 rm -f --
+          cp -R "$CATALOG/." .
+          git ls-files -z --cached --others -- ':(exclude).github/workflows' | while IFS= read -r -d '' file; do
+            if [ -f "$file" ]; then case "$file" in *.sh) chmod 755 "$file" ;; *) chmod 644 "$file" ;; esac; fi
+          done
+          git add --all
+          if git diff --cached --quiet; then
+            echo "Already identical to vault-go $VERSION."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet -m "Vault Memory plugins for vault-go $VERSION"
+          git push --quiet origin HEAD:main

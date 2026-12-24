@@ -4,7 +4,7 @@ Pacotes nativos do [Vault Memory](https://vaultmemoryai.com) para agentes de có
 
 [English](README.md)
 
-Este repositório tem só manifestos, hooks e skills gerados. O programa é o pacote npm [`vault-go`](https://www.npmjs.com/package/vault-go), fixado aqui em `0.49.0`. Não edite os arquivos à mão: o `SHA256SUMS` é conferido a cada push.
+Este repositório tem só manifestos, hooks e skills gerados. O programa é o pacote npm [`vault-go`](https://www.npmjs.com/package/vault-go), fixado aqui em `0.49.0`. Um workflow agendado copia cada versão nova do npm; por isso, não edite os arquivos à mão.
 
 ## Use o plugin ou o instalador, não os dois
 
