@@ -1,6 +1,6 @@
 {
   "name": "vault-go",
-  "version": "0.50.0",
+  "version": "0.51.0",
   "description": "Persistent memory across coding sessions: automatic capture, context at the start of a session, search and recall.",
   "author": {
     "name": "ResolveUp"

@@ -4,7 +4,7 @@
       "command": "bunx",
       "args": [
         "--bun",
-        "vault-go@0.50.0",
+        "vault-go@0.51.0",
         "serve"
       ],
       "env": {
