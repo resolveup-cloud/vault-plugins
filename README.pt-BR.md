@@ -8,7 +8,7 @@ Este repositório tem só manifestos, hooks e skills gerados. O programa é o pa
 
 ## Use o plugin ou o instalador, não os dois
 
-`bunx --bun vault-go@latest` (o assistente de instalação) grava o mesmo servidor e os mesmos hooks na configuração de cada cliente. Com os dois, um cliente pode listar as ferramentas em dobro. Até uma versão do `vault-go` detectar o plugin, escolha um por cliente. Para trocar o instalador pelo plugin, rode antes:
+`bunx --bun vault-go@latest` (o assistente de instalação) grava o mesmo servidor e os mesmos hooks na configuração de cada cliente. Com os dois, um cliente pode listar as ferramentas em dobro. Por isso, escolha um por cliente. A partir da 0.50.0, `vault-go mcp status` avisa quando um cliente tem os dois, menos no Cursor: ele não registra os plugins instalados em arquivo documentado, e nada consegue verificar o plugin dele. No Cursor, recomendamos o assistente de instalação. Para trocar o instalador pelo plugin, rode antes:
 
 ```sh
 bunx --bun vault-go@0.49.0 mcp uninstall <cliente>
@@ -21,7 +21,7 @@ bunx --bun vault-go@0.49.0 mcp uninstall <cliente>
 
 Sem o Bun, os hooks não fazem nada e avisam no início da sessão. No primeiro uso, eles preparam o runtime em segundo plano: a captura começa em instantes, e o contexto, na sessão seguinte.
 
-Os hooks funcionam no macOS e no Linux. No Windows ainda não há suporte por aqui: use o assistente de instalação.
+Os hooks funcionam no macOS e no Linux. No Windows ainda não há suporte por aqui: use o assistente de instalação, que grava os próprios hooks.
 
 ## Instalar e remover
 

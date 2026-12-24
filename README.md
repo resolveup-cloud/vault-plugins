@@ -8,7 +8,7 @@ This repository holds only generated manifests, hooks and skills. The program is
 
 ## Use either the plugin or the installer, not both
 
-`bunx --bun vault-go@latest` (the setup wizard) writes the same server and hooks into each client's own settings. With both, a client can list the tools twice. Until a `vault-go` release detects the plugin, choose one per client. To move from the installer to the plugin, first run:
+`bunx --bun vault-go@latest` (the setup wizard) writes the same server and hooks into each client's own settings. With both, a client can list the tools twice, so choose one per client. From 0.50.0 on, `vault-go mcp status` reports a client that has both, except Cursor: it keeps no documented record of installed plugins, so nothing can check its plugin. In Cursor we recommend the setup wizard. To move from the installer to the plugin, first run:
 
 ```sh
 bunx --bun vault-go@0.49.0 mcp uninstall <client>
@@ -21,7 +21,7 @@ bunx --bun vault-go@0.49.0 mcp uninstall <client>
 
 Without Bun the hooks do nothing and say so at the start of a session. On first use they prepare the runtime in the background: capture starts shortly after, and context in the next session.
 
-Hooks run on macOS and Linux. On Windows they are not supported here yet: use the setup wizard.
+Hooks run on macOS and Linux. On Windows they are not supported here yet: use the setup wizard, which writes hooks of its own.
 
 ## Install and remove
 

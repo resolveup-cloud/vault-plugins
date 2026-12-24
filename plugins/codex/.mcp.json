@@ -6,7 +6,10 @@
         "--bun",
         "vault-go@0.49.0",
         "serve"
-      ]
+      ],
+      "env": {
+        "VAULT_GO_TOOLS_DEFAULT": "lean"
+      }
     }
   }
 }
