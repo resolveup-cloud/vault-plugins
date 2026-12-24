@@ -1,0 +1,17 @@
+{
+  "name": "vault-memory",
+  "owner": {
+    "name": "ResolveUp"
+  },
+  "metadata": {
+    "description": "Vault Memory for coding agents"
+  },
+  "plugins": [
+    {
+      "name": "vault-go",
+      "source": "./plugins/copilot",
+      "description": "Persistent memory across coding sessions: automatic capture, context at the start of a session, search and recall.",
+      "version": "0.49.0"
+    }
+  ]
+}

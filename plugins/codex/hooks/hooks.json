@@ -1,0 +1,83 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" context",
+            "commandWindows": "exit /b 0",
+            "timeout": 60,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" session-init",
+            "commandWindows": "exit /b 0",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" file-context",
+            "commandWindows": "exit /b 0",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" observation",
+            "commandWindows": "exit /b 0",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" summarize",
+            "commandWindows": "exit /b 0",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" session-end",
+            "commandWindows": "exit /b 0",
+            "timeout": 3,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ]
+  }
+}

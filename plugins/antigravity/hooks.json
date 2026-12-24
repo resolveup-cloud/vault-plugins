@@ -1,0 +1,37 @@
+{
+  "vault-go": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "sh \"./scripts/vault-hook.sh\" context",
+        "timeout": 60
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "sh \"./scripts/vault-hook.sh\" session-init",
+        "timeout": 20
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"./scripts/vault-hook.sh\" observation",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "sh \"./scripts/vault-hook.sh\" summarize",
+        "timeout": 20
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "hooks": {
+    "Setup": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/vault-hook.sh\" setup",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/vault-hook.sh\" context",
+            "timeout": 60,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/vault-hook.sh\" session-init",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/vault-hook.sh\" file-context",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/vault-hook.sh\" observation",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/vault-hook.sh\" summarize",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/vault-hook.sh\" session-end",
+            "timeout": 20,
+            "statusMessage": "Vault Go: capture and context",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

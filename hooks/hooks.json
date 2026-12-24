@@ -1,0 +1,56 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${extensionPath}/scripts/vault-hook.sh\" context",
+            "timeout": 60000,
+            "name": "vault-go:context",
+            "description": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${extensionPath}/scripts/vault-hook.sh\" session-init",
+            "timeout": 20000,
+            "name": "vault-go:session-init",
+            "description": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${extensionPath}/scripts/vault-hook.sh\" observation",
+            "timeout": 20000,
+            "name": "vault-go:observation",
+            "description": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${extensionPath}/scripts/vault-hook.sh\" summarize",
+            "timeout": 20000,
+            "name": "vault-go:summarize",
+            "description": "Vault Go: capture and context"
+          }
+        ]
+      }
+    ]
+  }
+}

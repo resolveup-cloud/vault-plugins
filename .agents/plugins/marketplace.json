@@ -1,0 +1,20 @@
+{
+  "name": "vault-memory",
+  "interface": {
+    "displayName": "Vault Memory"
+  },
+  "plugins": [
+    {
+      "name": "vault-go",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

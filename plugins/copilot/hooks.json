@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" context",
+        "timeoutSec": 30
+      }
+    ],
+    "userPromptSubmitted": [
+      {
+        "type": "command",
+        "bash": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" session-init",
+        "timeoutSec": 15
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" observation",
+        "timeoutSec": 15
+      }
+    ],
+    "sessionEnd": [
+      {
+        "type": "command",
+        "bash": "sh \"${PLUGIN_ROOT}/scripts/vault-hook.sh\" session-end",
+        "timeoutSec": 15
+      }
+    ]
+  }
+}

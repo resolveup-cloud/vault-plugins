@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "vault-go": {
+      "command": "bunx",
+      "args": [
+        "--bun",
+        "vault-go@0.49.0",
+        "serve"
+      ]
+    }
+  }
+}
