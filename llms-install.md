@@ -15,7 +15,7 @@ Add this entry to the client's MCP settings and keep the other servers as they a
   "mcpServers": {
     "vault-go": {
       "command": "bunx",
-      "args": ["--bun", "vault-go@0.52.1", "serve"],
+      "args": ["--bun", "vault-go@0.52.2", "serve"],
       "env": { "VAULT_GO_TOOLS_DEFAULT": "lean" }
     }
   }
@@ -29,7 +29,7 @@ No API key goes in this file.
 Ask the person to run this in their own terminal. It opens the browser, and they need a Vault Memory account:
 
 ```sh
-bunx --bun vault-go@0.52.1 login
+bunx --bun vault-go@0.52.2 login
 ```
 
 Never ask for the password, a token or a recovery phrase.
@@ -39,7 +39,7 @@ Never ask for the password, a token or a recovery phrase.
 Reconnect the server and call `vault_go_projects`. A list, even an empty one, means it works. If it fails, run:
 
 ```sh
-bunx --bun vault-go@0.52.1 doctor
+bunx --bun vault-go@0.52.2 doctor
 ```
 
 "Session expired" means step 3 has to be repeated. More help: https://vaultmemoryai.com/support

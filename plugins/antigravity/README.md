@@ -8,7 +8,7 @@ You need a Vault Memory account and [Bun](https://bun.com) 1.3.3 or newer. Hooks
 
 ## What it adds
 
-- **MCP server `vault-go`**: the npm package `vault-go`, pinned to `0.52.1`, started with `bunx` on your computer. It searches, opens, saves and deletes memories in your account.
+- **MCP server `vault-go`**: the npm package `vault-go`, pinned to `0.52.2`, started with `bunx` on your computer. It searches, opens, saves and deletes memories in your account.
 - **Session hooks**: `scripts/vault-hook.sh` runs at the session events listed in `hooks.json`. On first use it installs the pinned `vault-go` runtime in `~/.memvault`, in the background.
 - **Skills**: instructions for searching memory and for common coding routines.
 
@@ -27,7 +27,7 @@ agy plugin install https://github.com/resolveup-cloud/vault-plugins/tree/main/pl
 Then sign in once:
 
 ```sh
-bunx --bun vault-go@0.52.1 login
+bunx --bun vault-go@0.52.2 login
 ```
 
 ## Try it
@@ -42,10 +42,10 @@ bunx --bun vault-go@0.52.1 login
 agy plugin uninstall vault-go
 ```
 
-This does not delete anything from your account. To remove the local runtime too, run `bunx --bun vault-go@0.52.1 local uninstall --purge`.
+This does not delete anything from your account. To remove the local runtime too, run `bunx --bun vault-go@0.52.2 local uninstall --purge`.
 
 ## Help
 
-`bunx --bun vault-go@0.52.1 doctor` checks the installation. Support: https://vaultmemoryai.com/support
+`bunx --bun vault-go@0.52.2 doctor` checks the installation. Support: https://vaultmemoryai.com/support
 
 License: [MIT](LICENSE)

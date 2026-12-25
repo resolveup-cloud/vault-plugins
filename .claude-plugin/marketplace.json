@@ -11,7 +11,7 @@
       "name": "vault-go",
       "source": "./plugins/claude-code",
       "description": "Persistent memory across coding sessions: automatic capture, context at the start of a session, search and recall.",
-      "version": "0.52.1"
+      "version": "0.52.2"
     }
   ]
 }
