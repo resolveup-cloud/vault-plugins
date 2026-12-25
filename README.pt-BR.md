@@ -4,20 +4,20 @@ Pacotes nativos do [Vault Memory](https://vaultmemoryai.com) para agentes de có
 
 [English](README.md)
 
-Este repositório tem só manifestos, hooks e skills gerados. O programa é o pacote npm [`vault-go`](https://www.npmjs.com/package/vault-go), fixado aqui em `0.51.0`. Um workflow agendado copia cada versão nova do npm; por isso, não edite os arquivos à mão.
+Este repositório tem só manifestos, hooks e skills gerados. O programa é o pacote npm [`vault-go`](https://www.npmjs.com/package/vault-go), fixado aqui em `0.52.1`. Um workflow agendado copia cada versão nova do npm; por isso, não edite os arquivos à mão.
 
 ## Use o plugin ou o instalador, não os dois
 
 `bunx --bun vault-go@latest` (o assistente de instalação) grava o mesmo servidor e os mesmos hooks na configuração de cada cliente. Com os dois, um cliente pode listar as ferramentas em dobro. Por isso, escolha um por cliente. A partir da 0.50.0, `vault-go mcp status` avisa quando um cliente tem os dois, menos no Cursor: ele não registra os plugins instalados em arquivo documentado, e nada consegue verificar o plugin dele. No Cursor, recomendamos o assistente de instalação. Para trocar o instalador pelo plugin, rode antes:
 
 ```sh
-bunx --bun vault-go@0.51.0 mcp uninstall <cliente>
+bunx --bun vault-go@0.52.1 mcp uninstall <cliente>
 ```
 
 ## Antes de começar
 
 1. Instale o [Bun](https://bun.com) 1.3.3 ou mais novo: `curl -fsSL https://bun.com/install | bash`
-2. Entre na conta uma vez: `bunx --bun vault-go@0.51.0 login`
+2. Entre na conta uma vez: `bunx --bun vault-go@0.52.1 login`
 
 Sem o Bun, os hooks não fazem nada e avisam no início da sessão. No primeiro uso, eles preparam o runtime em segundo plano: a captura começa em instantes, e o contexto, na sessão seguinte.
 
@@ -109,12 +109,18 @@ gemini extensions install https://github.com/resolveup-cloud/vault-plugins
 gemini extensions uninstall vault-go
 ```
 
+## Conector só de leitura
+
+[`plugins/connector`](plugins/connector) é um pacote separado para diretórios de aplicativos: o servidor remoto só de leitura e uma skill, sem hooks e sem nada para instalar. Ele não está nos marketplaces acima. Não o adicione a um cliente que já tem o `vault-go`: as ferramentas de memória apareceriam em dobro.
+
+Um agente que instala o servidor sozinho pode seguir [llms-install.md](llms-install.md).
+
 ## Atualizar
 
 Atualize o plugin com o comando do seu cliente e depois renove o runtime local que os hooks usam:
 
 ```sh
-bunx --bun vault-go@0.51.0 local install
+bunx --bun vault-go@0.52.1 local install
 ```
 
 No macOS isso também abre o painel local no login.
@@ -124,8 +130,8 @@ No macOS isso também abre o painel local no login.
 Remover um plugin não encerra a sessão nem apaga nada da sua conta. O runtime local continua em `~/.memvault`. Para tirá-lo também:
 
 ```sh
-bunx --bun vault-go@0.51.0 local uninstall --purge
-bunx --bun vault-go@0.51.0 logout
+bunx --bun vault-go@0.52.1 local uninstall --purge
+bunx --bun vault-go@0.52.1 logout
 ```
 
 ## Licença

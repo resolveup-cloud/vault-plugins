@@ -1,9 +1,9 @@
 {
   "name": "vault-go",
-  "version": "0.51.0",
+  "version": "0.52.1",
   "description": "Persistent memory across coding sessions: automatic capture, context at the start of a session, search and recall.",
   "author": {
-    "name": "ResolveUp"
+    "name": "Gutierrez Ramos"
   },
   "homepage": "https://vaultmemoryai.com/mcp",
   "repository": "https://github.com/resolveup-cloud/vault-plugins",
@@ -19,10 +19,16 @@
   "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "Vault Memory",
-    "shortDescription": "Persistent memory across sessions",
+    "shortDescription": "Memory across coding sessions",
     "longDescription": "Persistent memory across coding sessions: automatic capture, context at the start of a session, search and recall.",
-    "developerName": "ResolveUp",
+    "developerName": "Gutierrez Ramos",
     "category": "Productivity",
-    "websiteURL": "https://vaultmemoryai.com/mcp"
+    "capabilities": [],
+    "websiteURL": "https://vaultmemoryai.com/mcp",
+    "supportURL": "https://vaultmemoryai.com/support",
+    "privacyPolicyURL": "https://vaultmemoryai.com/privacy",
+    "termsOfServiceURL": "https://vaultmemoryai.com/legal",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
   }
 }

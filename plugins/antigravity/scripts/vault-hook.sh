@@ -6,7 +6,7 @@
 # never hold up or fail its client: without Bun, or before the runtime is ready, it answers at once and exits 0.
 
 event=${1:-}
-version='0.51.0'
+version='0.52.1'
 
 # The answer that means "no action" to this client.
 idle() {

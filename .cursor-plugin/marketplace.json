@@ -1,7 +1,7 @@
 {
   "name": "vault-memory",
   "owner": {
-    "name": "ResolveUp"
+    "name": "Gutierrez Ramos"
   },
   "metadata": {
     "description": "Vault Memory for coding agents"
@@ -11,7 +11,7 @@
       "name": "vault-go",
       "source": "./plugins/cursor",
       "description": "Persistent memory across coding sessions: automatic capture, context at the start of a session, search and recall.",
-      "version": "0.51.0"
+      "version": "0.52.1"
     }
   ]
 }
